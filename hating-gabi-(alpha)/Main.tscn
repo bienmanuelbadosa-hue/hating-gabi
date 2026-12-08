@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b4eudp5mway7w"]
+
+[ext_resource type="Script" uid="uid://bueh5283l63sa" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://daqcaodhiwdn1" path="res://player.tscn" id="2_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://dummy.tscn" id="3_fos0i"]
+[ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://hud.tscn" id="4_3dxm6"]
+
+[node name="Main" type="Node2D" unique_id=380100427]
+script = ExtResource("1_glv2v")
+
+[node name="Player" parent="." unique_id=443750505 instance=ExtResource("2_cm0pq")]
+position = Vector2(78, 164)
+
+[node name="Dummy" parent="." unique_id=734250889 instance=ExtResource("3_fos0i")]
+position = Vector2(489, 190)
+
+[node name="HUD" parent="." unique_id=375563805 instance=ExtResource("4_3dxm6")]
