@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal health_changed(current: int, maximum: int)
 signal died
 
-@export var speed := 200.0
+@export var speed := 500.0
 @export var max_health := 3
 @export var invuln_time := 1.0
 
