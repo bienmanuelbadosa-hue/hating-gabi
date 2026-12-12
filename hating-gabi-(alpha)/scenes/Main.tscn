@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b4eudp5mway7w"]
+
+[ext_resource type="Script" uid="uid://bueh5283l63sa" path="res://scripts/main.gd" id="1_rarhs"]
+[ext_resource type="PackedScene" uid="uid://daqcaodhiwdn1" path="res://scenes/player.tscn" id="2_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://dummy.tscn" id="3_c01mt"]
+[ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://scenes/hud.tscn" id="4_nxtc6"]
+[ext_resource type="Script" uid="uid://w5htilfvorqp" path="res://scripts/night_clock.gd" id="10_lhr70"]
+
+[node name="Main" type="Node2D" unique_id=380100427]
+script = ExtResource("1_rarhs")
+
+[node name="Dummy" parent="." unique_id=734250889 instance=ExtResource("3_c01mt")]
+position = Vector2(489, 190)
+
+[node name="HUD" parent="." unique_id=375563805 instance=ExtResource("4_nxtc6")]
+
+[node name="Player" parent="." unique_id=443750505 instance=ExtResource("2_vcsgt")]
+position = Vector2(348, 272)
+
+[node name="NightClock" type="CanvasLayer" parent="." unique_id=96285396]
+script = ExtResource("10_lhr70")
+
+[node name="MarginContainer" type="MarginContainer" parent="NightClock" unique_id=1436156679]
+offset_left = 977.0
+offset_top = 21.0
+offset_right = 1018.0
+offset_bottom = 111.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TimeLabel" type="Label" parent="NightClock/MarginContainer" unique_id=913791754]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1718889333]

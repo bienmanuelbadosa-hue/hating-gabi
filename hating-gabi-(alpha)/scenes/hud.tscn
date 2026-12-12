@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://byfld2ykn3icn"]
+
+[ext_resource type="Script" uid="uid://dq64nqxn0sa05" path="res://scripts/hud.gd" id="1_37p78"]
+
+[sub_resource type="Gradient" id="Gradient_37p78"]
+offsets = PackedFloat32Array(0, 0.990566)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0.11372549, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_onrkg"]
+gradient = SubResource("Gradient_37p78")
+
+[sub_resource type="Gradient" id="Gradient_64ctp"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_64ctp"]
+gradient = SubResource("Gradient_64ctp")
+
+[node name="HUD" type="CanvasLayer" unique_id=375563805]
+script = ExtResource("1_37p78")
+heart_full = SubResource("GradientTexture2D_onrkg")
+heart_empty = SubResource("GradientTexture2D_64ctp")
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=1061548485]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOver" type="Label" parent="." unique_id=220227720]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU DIED - Press R to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
