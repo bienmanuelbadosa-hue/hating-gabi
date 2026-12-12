@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://1jg4h8p8u6xl"]
 
-[ext_resource type="Script" path="res://orb.gd" id="1_ogqpy"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f80ry"]
-load_path = "res://.godot/imported/orb.png-79cbdf120e365ce625862d613160008b.ctex"
+[ext_resource type="Script" uid="uid://bx15egqs410pt" path="res://orb.gd" id="1_ogqpy"]
+[ext_resource type="Texture2D" uid="uid://klclqmnkam85" path="res://assets/orb.png" id="2_ubfm6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gg0hj"]
 radius = 21.095022
@@ -13,7 +11,7 @@ script = ExtResource("1_ogqpy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099504425]
 scale = Vector2(0.0345, 0.033333335)
-texture = SubResource("CompressedTexture2D_f80ry")
+texture = ExtResource("2_ubfm6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=664060251]
 shape = SubResource("CircleShape2D_gg0hj")
