@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://lj176l2uusrw"]
+
+[ext_resource type="Script" uid="uid://qmxcqd1hhod5" path="res://scripts/weapons/itak.gd" id="1_dn8lj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fw06q"]
+load_path = "res://.godot/imported/slash_visual.png-be50dedaa4686f69848c3501328eb27d.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g7lj8"]
+radius = 55.0
+
+[node name="itak" type="Node2D" unique_id=1607839281]
+script = ExtResource("1_dn8lj")
+
+[node name="SlashVisual" type="Sprite2D" parent="." unique_id=42707696]
+visible = false
+scale = Vector2(0.05, 0.05)
+texture = SubResource("CompressedTexture2D_fw06q")
+flip_h = true
+
+[node name="EnemyDetection" type="Area2D" parent="." unique_id=1670970277]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection" unique_id=1973562803]
+position = Vector2(42, 44)
+shape = SubResource("CircleShape2D_g7lj8")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1268671581]

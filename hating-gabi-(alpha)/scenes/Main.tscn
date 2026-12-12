@@ -4,9 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://daqcaodhiwdn1" path="res://scenes/player.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://dummy.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://scenes/hud.tscn" id="4_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://lj176l2uusrw" path="res://scenes/weapons/itak.tscn" id="5_jlsqs"]
+[ext_resource type="Script" uid="uid://dnha0e3lsd76y" path="res://scripts/weapons/itak_stats.gd" id="6_q8u5g"]
 [ext_resource type="Script" uid="uid://w5htilfvorqp" path="res://scripts/night_clock.gd" id="10_lhr70"]
 [ext_resource type="PackedScene" uid="uid://1jg4h8p8u6xl" path="res://scenes/orb.tscn" id="11_wp0k4"]
 [ext_resource type="Script" uid="uid://dj20sa7ut2w7k" path="res://scripts/xp_hud.gd" id="12_bjd11"]
+
+[sub_resource type="Resource" id="Resource_q8u5g"]
+script = ExtResource("6_q8u5g")
+metadata/_custom_type_script = "uid://dnha0e3lsd76y"
 
 [node name="Main" type="Node2D" unique_id=380100427]
 script = ExtResource("1_rarhs")
@@ -18,6 +24,9 @@ position = Vector2(489, 190)
 
 [node name="Player" parent="." unique_id=443750505 instance=ExtResource("2_vcsgt")]
 position = Vector2(348, 272)
+
+[node name="itak" parent="Player" unique_id=1607839281 instance=ExtResource("5_jlsqs")]
+stats = SubResource("Resource_q8u5g")
 
 [node name="NightClock" type="CanvasLayer" parent="." unique_id=96285396]
 script = ExtResource("10_lhr70")

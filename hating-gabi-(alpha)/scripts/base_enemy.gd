@@ -37,6 +37,7 @@ func _find_player() -> Node2D:
 	return player
 
 func take_damage(amount: int) -> void:
+	print ("Dummy received ", amount, " damage.")
 	hp -= amount
 	if hp <= 0:
 		queue_free()
