@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal health_changed(current: int, maximum: int)
 signal died
 
-@export var speed := 500.0
+@export var speed := 100.0
 @export var max_health := 3
 @export var invuln_time := 1.0
 
@@ -15,7 +15,6 @@ var dead := false
 @onready var sprite: Node2D = $Sprite2D
 
 func _ready() -> void:
-	add_to_group("player")
 	health = max_health
 
 func _physics_process(_delta: float) -> void:
@@ -50,7 +49,6 @@ func _start_invulnerability() -> void:
 	tween.tween_property(sprite, "modulate:a", 0.3, 0.1)
 	tween.tween_property(sprite, "modulate:a", 1.0, 0.1)
 	await get_tree().create_timer(invuln_time).timeout
-	sprite.modulate.a = 1.0
 	invulnerable = false
 
 func die() -> void:
