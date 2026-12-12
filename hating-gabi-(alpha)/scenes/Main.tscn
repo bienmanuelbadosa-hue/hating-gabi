@@ -4,11 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://daqcaodhiwdn1" path="res://scenes/player.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://dummy.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://scenes/hud.tscn" id="4_nxtc6"]
-[ext_resource type="Texture2D" uid="uid://d25b5da1q4uht" path="res://assets/character-designs/Duwende.png" id="5_jlsqs"]
-[ext_resource type="Texture2D" uid="uid://wf5nxci5rikv" path="res://assets/character-designs/Siyokoy.png" id="6_q8u5g"]
-[ext_resource type="Texture2D" uid="uid://b6sg6u71hqv5r" path="res://assets/character-designs/Diwata.png" id="7_lhr70"]
-[ext_resource type="Texture2D" uid="uid://dmp1i1603pb81" path="res://assets/character-designs/Mangkukulam.png" id="8_wp0k4"]
-[ext_resource type="Texture2D" uid="uid://bixbicnfyi3fj" path="res://assets/character-designs/GoatDevil.png" id="9_q8u5g"]
 [ext_resource type="Script" uid="uid://w5htilfvorqp" path="res://scripts/night_clock.gd" id="10_lhr70"]
 
 [node name="Main" type="Node2D" unique_id=380100427]
@@ -18,26 +13,6 @@ script = ExtResource("1_rarhs")
 position = Vector2(489, 190)
 
 [node name="HUD" parent="." unique_id=375563805 instance=ExtResource("4_nxtc6")]
-
-[node name="Duwende" type="Sprite2D" parent="." unique_id=1487678743]
-position = Vector2(287, 282)
-texture = ExtResource("5_jlsqs")
-
-[node name="Siyokoy" type="Sprite2D" parent="." unique_id=1430324639]
-position = Vector2(318, 271)
-texture = ExtResource("6_q8u5g")
-
-[node name="Diwata" type="Sprite2D" parent="." unique_id=1746474236]
-position = Vector2(248, 269)
-texture = ExtResource("7_lhr70")
-
-[node name="Mangkukulam" type="Sprite2D" parent="." unique_id=527978039]
-position = Vector2(211, 280)
-texture = ExtResource("8_wp0k4")
-
-[node name="GoatDevil" type="Sprite2D" parent="." unique_id=305981833]
-position = Vector2(158, 252)
-texture = ExtResource("9_q8u5g")
 
 [node name="Player" parent="." unique_id=443750505 instance=ExtResource("2_vcsgt")]
 position = Vector2(348, 272)
