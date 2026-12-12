@@ -7,7 +7,7 @@ extends CanvasLayer
 @onready var game_over: Label = $GameOver
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps working while paused
+	process_mode = Node.PROCESS_MODE_ALWAYS  
 
 func update_hearts(current: int, maximum: int) -> void:
 	while hearts.get_child_count() < maximum:

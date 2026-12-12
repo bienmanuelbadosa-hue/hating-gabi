@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://dummy.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://scenes/hud.tscn" id="4_nxtc6"]
 [ext_resource type="Script" uid="uid://w5htilfvorqp" path="res://scripts/night_clock.gd" id="10_lhr70"]
+[ext_resource type="PackedScene" uid="uid://1jg4h8p8u6xl" path="res://scenes/orb.tscn" id="11_wp0k4"]
+[ext_resource type="Script" uid="uid://dj20sa7ut2w7k" path="res://scripts/xp_hud.gd" id="12_bjd11"]
 
 [node name="Main" type="Node2D" unique_id=380100427]
 script = ExtResource("1_rarhs")
@@ -34,4 +36,41 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 
+[node name="HUD" parent="NightClock" unique_id=995201796 instance=ExtResource("4_nxtc6")]
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1718889333]
+
+[node name="Area2D" parent="." unique_id=889620246 instance=ExtResource("11_wp0k4")]
+position = Vector2(327, 335)
+
+[node name="Area2D2" parent="." unique_id=2085494878 instance=ExtResource("11_wp0k4")]
+position = Vector2(233, 334)
+
+[node name="Area2D3" parent="." unique_id=600759556 instance=ExtResource("11_wp0k4")]
+position = Vector2(280, 335)
+
+[node name="Area2D4" parent="." unique_id=1419353199 instance=ExtResource("11_wp0k4")]
+position = Vector2(375, 335)
+
+[node name="Area2D5" parent="." unique_id=1652203302 instance=ExtResource("11_wp0k4")]
+position = Vector2(422, 335)
+
+[node name="XPHud" type="CanvasLayer" parent="." unique_id=972569958]
+script = ExtResource("12_bjd11")
+
+[node name="MarginContainer" type="MarginContainer" parent="XPHud" unique_id=216480908]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 54.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="XPHud/MarginContainer" unique_id=2012157533]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="XPHud/MarginContainer/VBoxContainer" unique_id=864443820]
+layout_mode = 2
+
+[node name="XPBar" type="ProgressBar" parent="XPHud/MarginContainer/VBoxContainer" unique_id=510820609]
+custom_minimum_size = Vector2(200, 16)
+layout_mode = 2
+show_percentage = false
