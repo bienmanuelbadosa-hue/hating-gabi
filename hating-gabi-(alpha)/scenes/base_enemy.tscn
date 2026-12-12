@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bc1d6j4wvm053"]
+
+[ext_resource type="Script" uid="uid://b4rrpeorbmr1q" path="res://scripts/base_enemy.gd" id="1_n1jr3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ldefi"]
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=391769395]
+script = ExtResource("1_n1jr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1883610770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802202013]
+shape = SubResource("CircleShape2D_ldefi")

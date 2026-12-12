@@ -11,10 +11,11 @@ var health: int
 var invulnerable := false
 var dead := false
 
-@onready var hurtbox: Area2D = $Hitbox
-@onready var sprite: Node2D = $Sprite2D
+@onready var hurtbox: Area2D = get_node_or_null("Hitbox")
+@onready var sprite: Node2D = get_node_or_null("Sprite2D")
 
 func _ready() -> void:
+	add_to_group("player")
 	health = max_health
 
 func _physics_process(_delta: float) -> void:
@@ -25,12 +26,32 @@ func _physics_process(_delta: float) -> void:
 	velocity = dir * speed
 	move_and_slide()
 
-	# Poll overlaps so standing inside an enemy still hurts once i-frames end
-	if not invulnerable:
-		for body in hurtbox.get_overlapping_bodies():
-			if body.is_in_group("enemies"):
-				take_damage(body.damage if "damage" in body else 1)
-				break
+	if not invulnerable and hurtbox != null:
+		_check_enemy_overlap()
+
+func _check_enemy_overlap() -> void:
+	# Support Node2D enemies that use an Area2D child (put the Area2D in "enemies" or check its owner/parent)
+	for area in hurtbox.get_overlapping_areas():
+		var enemy := _resolve_enemy_from_node(area)
+		if enemy != null:
+			take_damage(enemy.damage if "damage" in enemy else 1)
+			return
+
+	# Fallback for any physics bodies in "enemies"
+	for body in hurtbox.get_overlapping_bodies():
+		if body.is_in_group("enemies"):
+			take_damage(body.damage if "damage" in body else 1)
+			return
+
+func _resolve_enemy_from_node(node: Node) -> Node:
+	var current: Node = node
+	while current != null:
+		if current.is_in_group("enemies"):
+			return current
+		if current == self:
+			break
+		current = current.get_parent()
+	return null
 
 func take_damage(amount: int) -> void:
 	if invulnerable or dead:
@@ -45,11 +66,15 @@ func take_damage(amount: int) -> void:
 
 func _start_invulnerability() -> void:
 	invulnerable = true
-	var tween := create_tween().set_loops(int(invuln_time / 0.2))
-	tween.tween_property(sprite, "modulate:a", 0.3, 0.1)
-	tween.tween_property(sprite, "modulate:a", 1.0, 0.1)
-	await get_tree().create_timer(invuln_time).timeout
-	invulnerable = false
+	if sprite != null:
+		var tween := create_tween().set_loops(max(1, int(invuln_time / 0.2)))
+		tween.tween_property(sprite, "modulate:a", 0.3, 0.1)
+		tween.tween_property(sprite, "modulate:a", 1.0, 0.1)
+
+	var timer := get_tree().create_timer(invuln_time)
+	await timer.timeout
+	if is_inside_tree():
+		invulnerable = false
 
 func die() -> void:
 	dead = true

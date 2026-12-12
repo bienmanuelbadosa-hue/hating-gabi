@@ -33,3 +33,5 @@ theme_override_constants/margin_bottom = 20
 [node name="TimeLabel" type="Label" parent="NightClock/MarginContainer" unique_id=913791754]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1718889333]
