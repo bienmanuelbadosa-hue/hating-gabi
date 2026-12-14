@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal xp_changed(xp: int, xp_to_next: int)
+signal leveled_up(new_level: int)
 
 @export var speed := 100.0
 @export var max_health := 3
@@ -10,6 +12,10 @@ signal died
 var health: int
 var invulnerable := false
 var dead := false
+
+var xp := 0
+var level := 1
+var xp_to_next := 5
 
 @onready var hurtbox: Area2D = get_node_or_null("Hitbox")
 @onready var sprite: Node2D = get_node_or_null("Sprite2D")
@@ -30,14 +36,12 @@ func _physics_process(_delta: float) -> void:
 		_check_enemy_overlap()
 
 func _check_enemy_overlap() -> void:
-	# Support Node2D enemies that use an Area2D child (put the Area2D in "enemies" or check its owner/parent)
 	for area in hurtbox.get_overlapping_areas():
 		var enemy := _resolve_enemy_from_node(area)
 		if enemy != null:
 			take_damage(enemy.damage if "damage" in enemy else 1)
 			return
 
-	# Fallback for any physics bodies in "enemies"
 	for body in hurtbox.get_overlapping_bodies():
 		if body.is_in_group("enemies"):
 			take_damage(body.damage if "damage" in body else 1)
@@ -75,6 +79,15 @@ func _start_invulnerability() -> void:
 	await timer.timeout
 	if is_inside_tree():
 		invulnerable = false
+
+func add_xp(amount: int) -> void:
+	xp += amount
+	while xp >= xp_to_next:
+		xp -= xp_to_next
+		level += 1
+		xp_to_next = int(xp_to_next * 1.5)
+		leveled_up.emit(level)
+	xp_changed.emit(xp, xp_to_next)
 
 func die() -> void:
 	dead = true

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://oycxrr5fmbwj" path="res://scripts/enemies/duwende.gd" id="2_x5q3o"]
 
 [node name="Duwende" unique_id=1700535532 instance=ExtResource("1_4kl3j")]
+collision_layer = 2
 script = ExtResource("2_x5q3o")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1883610770]
