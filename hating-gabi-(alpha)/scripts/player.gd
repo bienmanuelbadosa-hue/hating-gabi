@@ -18,7 +18,7 @@ var level := 1
 var xp_to_next := 5
 
 @onready var hurtbox: Area2D = get_node_or_null("Hitbox")
-@onready var sprite: Node2D = get_node_or_null("Sprite2D")
+@onready var sprite: Node2D = get_node_or_null("FarmerOka")
 
 func _ready() -> void:
 	add_to_group("player")
