@@ -37,7 +37,7 @@ func _update_movement(delta: float) -> void:
 		move_dir = move_dir.normalized()
 		global_position += move_dir * speed * delta
 		if sprite != null and abs(move_dir.x) > 0.01:
-			sprite.flip_h = move_dir.x < 0.0
+			sprite.flip_h = move_dir.x > 0.0
 
 func _compute_separation() -> Vector2:
 	var push := Vector2.ZERO

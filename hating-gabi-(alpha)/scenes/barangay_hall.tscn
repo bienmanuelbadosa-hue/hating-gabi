@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://t114htr7h311"]
+
+[ext_resource type="Script" uid="uid://cdjir814ys4c3" path="res://scripts/building.gd" id="1_vry13"]
+[ext_resource type="PackedScene" uid="uid://conhv37ljlra8" path="res://scenes/interior/barangay_hall_interior.tscn" id="2_s1gv6"]
+[ext_resource type="Texture2D" uid="uid://cg2p22gwox06u" path="res://assets/building-designs/Barangay_Hall.png" id="3_vo7s1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_818dx"]
+size = Vector2(107, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtacg"]
+size = Vector2(21, 13)
+
+[node name="BarangayHall" type="Node2D" unique_id=93459656]
+script = ExtResource("1_vry13")
+building_id = "barangay_hall"
+interior_options = Array[PackedScene]([ExtResource("2_s1gv6")])
+
+[node name="BarangayHall" type="Sprite2D" parent="." unique_id=411184657]
+position = Vector2(0, -1)
+texture = ExtResource("3_vo7s1")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=200559466]
+collision_layer = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=394149438]
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_818dx")
+
+[node name="Door" type="Area2D" parent="." unique_id=1848659647]
+position = Vector2(1, 47)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=537542001]
+position = Vector2(-0.5, 4.5)
+shape = SubResource("RectangleShape2D_xtacg")
+
+[node name="ExitPoint" type="Marker2D" parent="." unique_id=1366371540]
+position = Vector2(0, 58)
+
+[node name="Prompt" type="Label" parent="." unique_id=1844374886]
+offset_left = -7.0
+offset_top = 61.0
+offset_right = 59.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 4
+text = "[E] Enter"
