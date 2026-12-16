@@ -1,3 +1,6 @@
-[gd_resource type="Resource" format=3 uid="uid://4oiflblv18k2"]
+[gd_resource type="Resource" script_class="ItakStats" format=3 uid="uid://4oiflblv18k2"]
+
+[ext_resource type="Script" uid="uid://dnha0e3lsd76y" path="res://scripts/weapons/itak_stats.gd" id="1_1eti2"]
 
 [resource]
+script = ExtResource("1_1eti2")
