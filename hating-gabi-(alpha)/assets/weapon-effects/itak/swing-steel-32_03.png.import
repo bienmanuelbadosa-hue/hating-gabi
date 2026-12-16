@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n1r3m8c143ul"
-path="res://.godot/imported/slash_visual.png-be50dedaa4686f69848c3501328eb27d.ctex"
+uid="uid://p35mnyomknbf"
+path="res://.godot/imported/swing-steel-32_03.png-4ae5f619dfe5e7ecbc2516d315c6ff75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapon-effects/slash_visual.png"
-dest_files=["res://.godot/imported/slash_visual.png-be50dedaa4686f69848c3501328eb27d.ctex"]
+source_file="res://assets/weapon-effects/itak/swing-steel-32_03.png"
+dest_files=["res://.godot/imported/swing-steel-32_03.png-4ae5f619dfe5e7ecbc2516d315c6ff75.ctex"]
 
 [params]
 

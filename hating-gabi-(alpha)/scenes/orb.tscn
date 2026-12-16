@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1jg4h8p8u6xl"]
 
-[ext_resource type="Script" uid="uid://bx15egqs410pt" path="res://scripts/orb.gd" id="1_ogqpy"]
+[ext_resource type="Script" uid="uid://bx15egqs410pt" path="res://orb.gd" id="1_ogqpy"]
 [ext_resource type="Texture2D" uid="uid://klclqmnkam85" path="res://assets/orb.png" id="2_ubfm6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gg0hj"]

@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 EnemySpawner="*uid://nm6fn4f6g25o"
-BuildingManager="*uid://d2b1i1o0aflvd"
 
 [display]
 

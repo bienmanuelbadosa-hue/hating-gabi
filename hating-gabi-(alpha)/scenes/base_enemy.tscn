@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bc1d6j4wvm053"]
 
-[ext_resource type="Script" uid="uid://b4rrpeorbmr1q" path="res://scripts/enemies/base_enemy.gd" id="1_n1jr3"]
+[ext_resource type="Script" uid="uid://b4rrpeorbmr1q" path="res://scripts/base_enemy.gd" id="1_n1jr3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ldefi"]
 

@@ -13,8 +13,7 @@ var _timer: float = 0.0
 func _process(delta: float) -> void:
 	if not spawning_enabled or duwende_scene == null:
 		return
-	
-	
+
 	var player := _get_player()
 	if player == null:
 		return
@@ -33,40 +32,25 @@ func _get_player() -> Node2D:
 	return player
 
 func _spawn_duwende(player: Node2D) -> void:
-	var interior := BuildingManager.get_current_interior()
-	var container: Node
-	var cap := max_enemies
-	var spawn_pos: Vector2
+	if get_tree().get_nodes_in_group("enemies").size() >= max_enemies:
+		return
 
-	if interior != null:
-		# Inside a building: spawn into the interior's own Enemies node.
-		if not interior.allow_enemy_spawns:
-			return
-		container = interior.enemy_container
-		cap = interior.max_enemies
-		spawn_pos = interior.get_enemy_spawn_position(player.global_position)
-	else:
-		container = get_tree().get_first_node_in_group("enemy_container")
-		if container == null:
-			container = get_tree().current_scene
-		var angle := randf_range(0.0, TAU)
-		var dist := randf_range(min_spawn_radius, max_spawn_radius)
-		spawn_pos = player.global_position + Vector2.RIGHT.rotated(angle) * dist
-
-	if container == null or _count_enemies_in(container) >= cap:
+	var scene_root := get_tree().current_scene
+	if scene_root == null:
 		return
 
 	var enemy := duwende_scene.instantiate() as Node2D
 	if enemy == null:
 		return
-	container.add_child(enemy)
-	enemy.global_position = spawn_pos
 
-# Counts only the enemies of the current area, so frozen overworld enemies
-# don't use up the interior's cap (and the other way around).
-func _count_enemies_in(container: Node) -> int:
-	var n := 0
-	for e in get_tree().get_nodes_in_group("enemies"):
-		if container.is_ancestor_of(e):
-			n += 1
-	return n
+	var angle := randf_range(0.0, TAU)
+	var dist := randf_range(min_spawn_radius, max_spawn_radius)
+	var spawn_pos := player.global_position + Vector2.RIGHT.rotated(angle) * dist
+
+	var container := scene_root.get_node_or_null("Enemies")
+	if container != null:
+		container.add_child(enemy)
+	else:
+		scene_root.add_child(enemy)
+
+	enemy.global_position = spawn_pos

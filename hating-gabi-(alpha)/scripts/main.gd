@@ -14,8 +14,6 @@ func _ready() -> void:
 	# Wire Duwende into the global spawner for this scene
 	EnemySpawner.duwende_scene = DUWENDE_SCENE
 	EnemySpawner.spawning_enabled = true
-	
-	BuildingManager.reset_run()
 
 func _on_player_died() -> void:
 	EnemySpawner.spawning_enabled = false
