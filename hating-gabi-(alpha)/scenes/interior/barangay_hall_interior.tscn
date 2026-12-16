@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://conhv37ljlra8"]
+
+[ext_resource type="Script" uid="uid://c0lpsvy70djk1" path="res://scripts/interior.gd" id="1_y7bmr"]
+[ext_resource type="Texture2D" uid="uid://rq2cg1edqme1" path="res://icon.svg" id="2_2d32b"]
+[ext_resource type="PackedScene" uid="uid://1jg4h8p8u6xl" path="res://scenes/orb.tscn" id="3_kdwm1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_818dx"]
+
+[node name="BarangayHallInterior" type="Node2D" unique_id=994698141]
+script = ExtResource("1_y7bmr")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=2102848610]
+position = Vector2(0, 72)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2105965993]
+position = Vector2(2.3841858e-07, 103.75)
+scale = Vector2(0.15625, 0.16015628)
+texture = ExtResource("2_2d32b")
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=175827358]
+position = Vector2(0, 104)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1362227734]
+shape = SubResource("RectangleShape2D_818dx")
+
+[node name="Prompt" type="Label" parent="ExitDoor" unique_id=2141907403]
+offset_left = -7.0
+offset_top = -18.0
+offset_right = 46.0
+offset_bottom = 31.0
+theme_override_font_sizes/font_size = 4
+text = "[E] Exit
+"
+
+[node name="PuzzleSlot" type="Marker2D" parent="." unique_id=231550656]
+position = Vector2(0, 10)
+
+[node name="Area2D" parent="." unique_id=889620246 instance=ExtResource("3_kdwm1")]
+position = Vector2(69, 80)

@@ -18,7 +18,7 @@ var level := 1
 var xp_to_next := 5
 
 @onready var hurtbox: Area2D = get_node_or_null("Hitbox")
-@onready var sprite: Node2D = get_node_or_null("Sprite2D")
+@onready var sprite: Sprite2D = get_node_or_null("FarmerOka")
 
 func _ready() -> void:
 	add_to_group("player")
@@ -30,6 +30,11 @@ func _physics_process(_delta: float) -> void:
 
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = dir * speed
+	if Input.is_action_pressed("move_right"):
+		sprite.flip_h = false
+	if Input.is_action_pressed("move_left"):
+		sprite.flip_h = true
+	
 	move_and_slide()
 
 	if not invulnerable and hurtbox != null:

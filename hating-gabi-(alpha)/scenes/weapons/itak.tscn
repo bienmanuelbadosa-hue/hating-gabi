@@ -60,6 +60,7 @@ frame_progress = 1.0
 
 [node name="SlashHitbox" type="Area2D" parent="Slash" unique_id=766020657]
 collision_layer = 2
+collision_mask = 2
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Slash/SlashHitbox" unique_id=1548835141]
