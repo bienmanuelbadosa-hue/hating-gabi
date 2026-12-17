@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4eudp5mway7w"]
 
-[ext_resource type="Script" uid="uid://bueh5283l63sa" path="res://scripts/main.gd" id="1_rarhs"]
+[ext_resource type="PackedScene" uid="uid://cwid4jhmnvr57" path="res://scenes/Forest.tscn" id="1_vcsgt"]
+[ext_resource type="Script" uid="uid://defrcsas6o3h" path="res://scenes/forest.gd" id="2_c01mt"]
 [ext_resource type="PackedScene" uid="uid://daqcaodhiwdn1" path="res://scenes/player.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://dfu7nxbpa2uxn" path="res://scenes/enemies/dummy.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://byfld2ykn3icn" path="res://scenes/hud/hud.tscn" id="4_nxtc6"]
@@ -16,7 +17,12 @@ script = ExtResource("6_q8u5g")
 metadata/_custom_type_script = "uid://dnha0e3lsd76y"
 
 [node name="Main" type="Node2D" unique_id=380100427]
-script = ExtResource("1_rarhs")
+
+[node name="Forest" type="Node2D" parent="." unique_id=256280410]
+
+[node name="Forest" parent="Forest" unique_id=2039903689 instance=ExtResource("1_vcsgt")]
+position = Vector2(-1, 1)
+script = ExtResource("2_c01mt")
 
 [node name="HUD" parent="." unique_id=375563805 instance=ExtResource("4_nxtc6")]
 

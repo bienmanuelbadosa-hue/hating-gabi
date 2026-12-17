@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cwid4jhmnvr57"]
+
+[ext_resource type="Texture2D" uid="uid://ckqq0vijc857t" path="res://assets/building-designs/Moonlit Pixel Forest Clearing (1).png" id="1_l5vim"]
+
+[node name="Forest" type="Node2D" unique_id=2039903689]
+
+[node name="MoonlitPixelForestClearing(1)" type="Sprite2D" parent="." unique_id=462272900]
+position = Vector2(580.5, 327.49997)
+scale = Vector2(0.6931819, 0.6875664)
+texture = ExtResource("1_l5vim")
